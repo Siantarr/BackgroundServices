@@ -162,8 +162,6 @@ class TrackerService : Service(), SensorEventListener {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
 
-
-
         setupActivityRecognition()
         setupJumpDetector()
         Log.d("TrackerService", "Service onCreate")
