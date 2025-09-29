@@ -73,24 +73,6 @@ class TrackerService : Service(), SensorEventListener {
         }
     }
 
-    private fun createNotificationChannels() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val serviceChannel = android.app.NotificationChannel(
-                NOTIFICATION_CHANNEL_ID_SERVICE_RUNNING,
-                "Layanan Latar Berjalan",
-                android.app.NotificationManager.IMPORTANCE_LOW
-            )
-            val jumpChannel = android.app.NotificationChannel(
-                NOTIFICATION_CHANNEL_ID_JUMP_DETECTED,
-                "Lompatan Terdeteksi",
-                android.app.NotificationManager.IMPORTANCE_HIGH
-            )
-
-            val manager = getSystemService(android.app.NotificationManager::class.java)
-            manager.createNotificationChannel(serviceChannel)
-            manager.createNotificationChannel(jumpChannel)
-        }
-    }
 
     @RequiresPermission(android.Manifest.permission.POST_NOTIFICATIONS)
     override fun onSensorChanged(event: SensorEvent?) {
@@ -180,7 +162,7 @@ class TrackerService : Service(), SensorEventListener {
         super.onCreate()
         notificationManager = NotificationManagerCompat.from(this)
 
-        createNotificationChannels()
+
 
         setupActivityRecognition()
         setupJumpDetector()
